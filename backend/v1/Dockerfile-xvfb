@@ -1,0 +1,10 @@
+FROM ci/agenticaixvfb
+
+WORKDIR /app
+COPY src/ ./
+COPY entrypoint.sh ./
+COPY topsites.xlsx ./
+
+RUN chmod +x entrypoint.sh
+
+ENTRYPOINT ["/app/entrypoint.sh"]

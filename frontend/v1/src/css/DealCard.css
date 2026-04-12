@@ -1,0 +1,129 @@
+.deal-card {
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.deal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.deal-headline {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #000;
+  margin-top: 0.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+  min-height: 2.6em;
+}
+
+.deal-card-header {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 1rem;
+}
+
+.deal-header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.deal-brand-info {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.deal-brand-info img {
+  width: 25px;
+  height: 25px;
+}
+
+.deal-carrier-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000;
+}
+
+.deal-carrier-name img {
+  width: 25px;
+  height: 25px;
+}
+
+.deal-headline {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+  color: #000;
+}
+
+.deal-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.deal-pricing-details {
+  display: grid;
+  gap: 1rem;
+}
+
+.deal-term {
+  display: flex;
+  font-size: 0.9rem;
+  padding-bottom: 0.5rem;
+}
+
+.deal-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.price-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.price-value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #000;
+}
+
+.deal-device-badge {
+  font-weight: bold;
+}
+
+.device-card-phone-img .smartphone-icon {
+  width: 40px;
+  height: 30px;
+  float: right;
+  opacity: 0.8;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.device-card-phone-img:hover .smartphone-icon {
+  transform: scale(1.1);
+  opacity: 1;
+}

@@ -1,0 +1,11 @@
+{
+	"atlanta/ga": {
+		"latitude": 33.75,
+		"longitude": -84.39,
+		"tz": "America/New_York",
+		"proxy": {
+			"host": "brd.superproxy.io: 33335",
+			"user": "brd-customer-hl_0d69e83b-zone-residential_proxy1"
+		}
+	}
+}

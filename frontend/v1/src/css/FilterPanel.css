@@ -1,0 +1,108 @@
+.filter-panel {
+  margin-bottom: 16px;
+  font-family: Arial, sans-serif;
+
+  /* White rounded card with stronger shadow pop */
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+}
+
+/* Filters heading */
+.filter-panel .section-heading {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #111;
+}
+
+/* layout */
+.filter-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 30px;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.filter-item {
+  flex: 0 0 150px;
+}
+
+.filter-item label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #222;
+}
+
+.filter-item input,
+.filter-item select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); /* soft inner shadow */
+}
+
+/* 🔲 Changed focus color from blue to black */
+.filter-item input:focus,
+.filter-item select:focus {
+  border-color: #000000;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+}
+
+/* action buttons */
+.filter-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 12px;
+}
+
+.apply-btn,
+.clear-btn {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  border: none;
+  background: #111;
+  color: #fff;
+  transition: background 0.15s ease, opacity 0.15s ease, transform 0.05s ease;
+}
+
+.apply-btn:hover:not(:disabled),
+.clear-btn:hover:not(:disabled) {
+  background: #1f2937;
+}
+
+.apply-btn:active:not(:disabled),
+.clear-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.apply-btn:disabled,
+.clear-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* responsive: stack vertically on mobile */
+@media (max-width: 768px) {
+  .filter-grid {
+    flex-wrap: wrap;
+  }
+
+  .filter-item {
+    flex: 1 1 100%;
+  }
+}

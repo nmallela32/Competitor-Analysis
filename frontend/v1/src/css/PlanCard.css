@@ -1,0 +1,47 @@
+.plan-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%);
+  border: 2px solid #e5e5e5;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.plan-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Accent colors for each carrier */
+.plan-card.verizon {
+  border-color: #d60000;
+}
+
+.plan-card.att {
+  border-color: #0070e0;
+}
+
+.plan-card.tmobile {
+  border-color: #e20074;
+}
+
+/* Text hierarchy */
+.plan-card .plan-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0.75rem 0;
+}
+
+.plan-card .price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.plan-card .label {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 0.5rem;
+}

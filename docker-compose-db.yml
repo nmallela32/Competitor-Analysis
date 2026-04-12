@@ -1,0 +1,27 @@
+services:
+
+  neo4j:
+    image: neo4j:5.19-community
+    # container_name: neo4j
+    hostname: neo4j
+    environment:
+      - NEO4J_AUTH=neo4j/neo4jpwd
+      #- NEO4J_dbms_usage__report_enabled=false
+    networks:
+      - cinw
+    ports:
+      - 7687:7687
+      - 7474:7474
+    volumes:
+      - neo4jdata:/data
+      - neo4jlogs:/logs
+    restart: unless-stopped
+
+networks:
+  cinw:
+
+
+volumes:
+  neo4jdata:
+    driver: local
+  neo4jlogs:

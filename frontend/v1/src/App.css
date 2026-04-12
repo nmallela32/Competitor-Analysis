@@ -1,0 +1,84 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-header {
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 0.9rem 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-header .main-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.main-header .nav-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.main-header .nav-left a {
+  font-weight: bold;
+  font-size: 20px !important;
+  color: #000 !important;
+  cursor: pointer;
+}
+
+.main-header .carrier-logo {
+  height: 50px;
+}
+
+.main-header .nav-right {
+  margin-left: auto;
+}
+
+.main-header .nav-signin {
+  font-weight: bold;
+  font-size: 20px !important;
+  color: #000 !important;
+  cursor: pointer;
+}
+
+.main-content {
+  flex: 1;
+  margin: 0rem 8px 1.5rem;
+}
+
+.main-footer {
+  background-color: #fff;
+  border-top: 1px solid #ddd;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.disclaimer {
+  color: #777;
+  margin: 0;
+}
+
+.feedback-button {
+  background-color: black;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.feedback-button:hover {
+  background-color: #111;
+}

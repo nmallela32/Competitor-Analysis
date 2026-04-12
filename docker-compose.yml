@@ -1,0 +1,98 @@
+services:
+  frontend:
+    build:
+      context: ./frontend/v1
+      dockerfile: Dockerfile
+    depends_on:
+      - backendsvcs
+    env_file:
+      - ./.env
+    image: ci/frontend:latest
+    ports:
+      - 3000:80
+    networks:
+      - cinw
+    restart: unless-stopped
+
+  backendsvcs:
+    build:
+      context: ./backend/v1
+      dockerfile: Dockerfile
+    command: [ "python", "-m", "ciapi.v1.router", "--port", "8880", "--loglevel", "INFO" ]
+    depends_on:
+      neo4j:
+        condition: service_started
+      backendscrapper:
+        condition: service_completed_successfully
+    env_file:
+      - ./.env
+    image: ci/backendsvcs:latest
+    networks:
+      - cinw
+    ports:
+      - 8880:8880
+
+  backendscrapper:
+    build:
+      context: ./backend/v1
+      dockerfile: Dockerfile
+    command: [ "python", "-m", "cicore.v1.loader", "--categories", "devicesandpromotions", "--loglevel", "INFO" ]
+    # command: [ "python", "-m", "cicore.v1.pwscrapper.main", "--carriers", "tmobile,att", "--categories", "devices,deals", "--loglevel", "INFO" ]
+    depends_on:
+      - neo4j
+    environment:
+      - PYTHONPATH=/app
+      # CI_RERUN_EXTRACT - this setting controls if extract has to be rerun.  
+      # if set to true, except for "in proces" status, the extract will be
+      # rerun
+      - CI_RERUN_EXTRACT=true
+      # CI_USE_PROXY - this setting controls use of a proxy to collect data
+      # if set to to true, env variables BRD_PROXY_BASEURL, BRD_PROXY_USERNAME and
+      # BRD_PROXY_PASSWORD should be set.  these are used to create a dict
+      # for crawl4ai's proxy_config
+      - CI_USE_PROXY=false
+      # CI_LIMIT_LOCATION - this setting, if available, controls the # of locations
+      # to process.  should be integer N.  if N <= 0, no limit. otherwise, 
+      # that positive number N limits the # of cities of locations to the first
+      # N after alphabetic ascending sort 
+      - CI_LIMIT_LOCATION=6
+      - CI_CRAWL_VERBOSE=false
+      # - CI_RUNPOD_ENDPOINT=https://api.runpod.ai/v2/wo2d169jy984nh/openai/v1
+      # - CI_RUNPOD_API_KEY=rpa_7XZICSAGQWOY0ABFI5ZDLOR9AIV4EX3STT9GMVOS1o6c5i
+      # - CI_RUNPOD_LLM_MODEL=Qwen/Qwen3-14B
+      - CI_PW_SCRAPE_MSG_COUNT=10
+    env_file:
+      - ./.env
+    image: ci/backendscrapper:latest
+    networks:
+      - cinw
+    volumes:
+      - backendscrapperdata:/scrappeddata
+
+  neo4j:
+    image: neo4j:5.19-community
+    container_name: neo4j
+    hostname: neo4j
+    environment:
+      - NEO4J_AUTH=neo4j/neo4jpwd
+      #- NEO4J_dbms_usage__report_enabled=false
+    networks:
+      - cinw
+    ports:
+      - 7687:7687
+      - 7474:7474
+    volumes:
+      - neo4jdata:/data
+      - neo4j-logs:/logs
+    restart: unless-stopped
+
+networks:
+  cinw:
+
+
+volumes:
+  backendscrapperdata:
+    driver: local
+  neo4jdata:
+    driver: local
+  neo4j-logs:
