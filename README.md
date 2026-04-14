@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Market Intelligence
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
@@ -293,4 +294,6 @@ This project is **closed source** and may not be redistributed or modified witho
 For inquiries regarding usage, contribution, or licensing, please contact the project maintainers.
 
 
+
+=======
 
