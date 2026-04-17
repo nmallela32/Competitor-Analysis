@@ -1,0 +1,31 @@
+# Core application dependencies
+pandas
+openpyxl
+pyparsing>=2.4.7
+
+fastapi
+uvicorn
+
+# Web scraping and async processing
+requests
+beautifulsoup4
+crawl4ai
+aiohttp
+
+# AI and embeddings
+langchain
+langchain-openai
+langchain-community
+langchain-text-splitters
+openai
+langchain-google-genai
+
+# Database
+neo4j
+
+# Visualization
+plotly
+
+# System and utilities
+python-dotenv
+asyncio

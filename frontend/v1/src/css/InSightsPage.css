@@ -1,0 +1,226 @@
+.insights-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1f2937;
+  background-color: #fafafa;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #111827;
+  margin-top: 0px;
+}
+
+.insights-filters {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.insights-filters input {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  width: 150px;
+}
+
+.insights-apply-btn {
+  background-color: #111827;
+  color: #ffffff;
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-top: 20px;
+}
+
+.insights-apply-btn:hover {
+  background-color: #1f2937;
+  transform: translateY(-1px);
+}
+
+.insights-apply-btn.disabled,
+.insights-apply-btn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  color: #f9fafb;
+}
+
+.chart-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}
+
+.chart-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+.chart-container {
+  width: 100%;
+  height: 400px;
+}
+
+.no-data {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.insights-filters select,
+.insights-filters input[type="text"] {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  width: 180px;
+  background-color: #fff;
+  color: #111827;
+}
+
+.insights-filters select:focus,
+.insights-filters input[type="text"]:focus {
+  outline: none;
+  border-color: #111827;
+  box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.1);
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chart-card+.chart-card {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .insights-filters {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .insights-filters input,
+  .insights-filters select {
+    width: 140px;
+  }
+
+  .chart-container {
+    height: 320px;
+  }
+}
+
+/* Drilldown scroll highlight */
+@keyframes highlight {
+  0% { box-shadow: 0 0 0 0 rgba(17, 24, 39, 0.3); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.highlight {
+  animation: highlight 0.8s ease-out;
+}
+
+/* Header for drilldown card */
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.chart-title-with-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.insights-carrier-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #374151;
+  transition: transform 0.15s ease;
+}
+
+.close-btn:hover {
+  transform: scale(1.1);
+  color: #111827;
+}
+
+.chart-period {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #6b7280;
+  margin-left: 0.25rem;
+}
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  font-family: "Inter", sans-serif;
+}
+
+.loader {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #111;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 0.8rem;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

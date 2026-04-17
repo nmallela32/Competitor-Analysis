@@ -1,0 +1,87 @@
+.plan-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #eef0f2;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: all 0.3s ease-in-out;
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 260px;
+  height: 320px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.plan-card.expanded {
+  min-height: 454px;
+}
+
+.plan-top {
+  width: 100%;
+  display: flex;
+}
+
+.plan-top img {
+  max-width: 50px;
+  height: auto;
+}
+
+.plan-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.plan-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #111;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.plan-price {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.plan-price-period {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.plan-location {
+  margin-top: 1rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.accordion-toggle {
+  margin-top: auto;
+  cursor: pointer;
+  font-size: 18px;
+  text-align: center;
+  padding: 6px;
+  transition: transform 0.2s ease;
+}
+
+.accordion-toggle:hover {
+  transform: scale(1.2);
+}
+
+.accordion-content {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #333;
+}

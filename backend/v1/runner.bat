@@ -1,0 +1,13 @@
+@ECHO OFF
+
+REM UTILITY WINDOWS CMD SCRIPT TO RUN THE pwscrapper.main
+REM EDIT --carriers and --categories AS NECESSARY
+REM NEED TO SET THE GEMINI_API_KEY OR OPENAI_API_KEY ENVIRONMENT VARIABLE
+REM GEMINI TAKES PRECEDENCE OVER OPENAI IF BOTH ARE SET
+SET SCRIPT_DIR=%~dp0
+SET CI_CITIES_CONFIG=%SCRIPT_DIR%\src\cities.json
+SET CI_CARRIERS_CONFIG=%SCRIPT_DIR%\src\carriers.json
+
+SET PYTHONPATH=%SCRIPT_DIR%\src
+
+python -m cicore.v1.pwscrapper.main --loglevel INFO --carriers att --categories deals,devices

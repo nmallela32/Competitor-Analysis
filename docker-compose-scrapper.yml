@@ -1,0 +1,50 @@
+services:
+
+  backendscrapper:
+    build:
+      context: ./backend/v1
+      dockerfile: Dockerfile
+    command: [ "python", "-m", "cicore.v1.loader", "--categories", "plans,devicesandpromotions", "--loglevel", "INFO" ]
+    # command: [ "python", "-m", "cicore.v1.pwscrapper.main", "--carriers", "tmobile,att", "--categories", "devices,deals", "--loglevel", "INFO" ]
+    environment:
+      - PYTHONPATH=/app
+      # CI_RERUN_EXTRACT - this setting controls if extract has to be rerun.  
+      # if set to true, except for "in proces" status, the extract will be
+      # rerun
+      - CI_RERUN_EXTRACT=true
+      # CI_USE_PROXY - this setting controls use of a proxy to collect data
+      # if set to to true, env variables BRD_PROXY_BASEURL, BRD_PROXY_USERNAME and
+      # BRD_PROXY_PASSWORD should be set.  these are used to create a dict
+      # for crawl4ai's proxy_config
+      - CI_USE_PROXY=false
+      # CI_LIMIT_LOCATION - this setting, if available, controls the # of locations
+      # to process.  should be integer N.  if N <= 0, no limit. otherwise, 
+      # that positive number N limits the # of cities of locations to the first
+      # N after alphabetic ascending sort 
+      # - CI_LIMIT_LOCATION=2
+      # CI_LIMIT_DEVICE_URL - this setting, if available, controls the # of 
+      # device URLs that will be processed.  For example if there are 40 device
+      # URLs in a phone listings page, this will take the first 3 - order 
+      # indeterminstic - and then only scrape those URLs+variants/deals
+      # set to -1 for no limit.  If not set, will default to -1, no limit
+      # - CI_LIMIT_DEVICE_URLS=2
+      - CI_CRAWL_VERBOSE=false
+      # - CI_RUNPOD_ENDPOINT=https://api.runpod.ai/v2/wo2d169jy984nh/openai/v1
+      # - CI_RUNPOD_API_KEY=rpa_7XZICSAGQWOY0ABFI5ZDLOR9AIV4EX3STT9GMVOS1o6c5i
+      # - CI_RUNPOD_LLM_MODEL=Qwen/Qwen3-14B
+      - CI_PW_SCRAPE_MSG_COUNT=10
+    env_file:
+      - ./.env
+    image: ci/backendscrapper:latest
+    networks:
+      - cinw
+    volumes:
+      - backendscrapperdata:/scrappeddata
+
+networks:
+  cinw:
+
+
+volumes:
+  backendscrapperdata:
+    driver: local

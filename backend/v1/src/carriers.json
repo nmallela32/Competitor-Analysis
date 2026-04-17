@@ -1,0 +1,166 @@
+{
+	"tmobile": {
+		"headless": true,
+		"pageConfigs": [
+			{
+				"prefix": "plans",
+				"baseUrl": "https://www.t-mobile.com/cell-phone-plans",
+				"dismissElements": [
+					".op-block-class",
+					"Don\\'t allow"
+				],
+				"selectors": [
+					"div.upf-planCard__plan-details"
+				],
+				"removeElements": [
+					"script",
+					"iframe",
+					"style",
+					"#defaultUnavheader",
+					"#content-footer",
+					"#xpr-ai-chat",
+					"#xpr-snackbar",
+					".scriptInjector",
+					".productFilter",
+					"clipPath",
+					"img",
+					"svg"
+				]
+			},
+			{
+				"scrapper": "cicore.v1.pwscrapper.tmobile.DevicesScrapper",
+				"prefix": "devices",
+				"baseUrl": "https://www.t-mobile.com/cell-phones",
+				"dismissElements": [
+					".op-block-class",
+					"Don\\'t allow"
+				],
+				"selectors": [
+					"div.upf-productCard"
+				],
+				"removeElements": [
+					"script",
+					"iframe",
+					"style",
+					"#defaultUnavheader",
+					"#content-footer",
+					"#xpr-ai-chat",
+					"#xpr-snackbar",
+					".scriptInjector",
+					".productFilter",
+					"clipPath",
+					"img",
+					"svg"
+				]
+			},
+			{
+				"scrapper": "cicore.v1.pwscrapper.tmobile.DealsScrapper",
+				"prefix": "deals",
+				"baseUrl": "https://www.t-mobile.com/offers",
+				"dismissElements": [
+					".op-block-class",
+					"Don\\'t allow"
+				],
+				"selectors": [
+					"div.xpr-promoCard__content "
+				],
+				"removeElements": [
+					"script",
+					"iframe",
+					"style",
+					"#defaultUnavheader",
+					"#content-footer",
+					"#xpr-ai-chat",
+					"#xpr-snackbar",
+					".scriptInjector",
+					".productFilter",
+					"clipPath",
+					"img",
+					"svg"
+				]
+			}
+		]
+	},
+	"att": {
+		"headless": true,
+		"pageConfigs": [
+			{
+				"prefix": "plans",
+				"baseUrl": "https://www.att.com/plans/wireless/",
+				"dismissElements": [
+					"#CloseBanner",
+					"[aria-label='Dismiss alert header']"
+				],
+				"removeElements": [
+					"attwc-globalnav-header",
+					"attwc-globalnav-footer",
+					"#gpc-banner-container",
+					"script",
+					"iframe",
+					".filterContainer",
+					".hideDeviceFilterContainer",
+					".plp-faq-section",
+					"[data-comp='marketing-content-block-duc']",
+					"[aria-label='linkFarms']",
+					"clipPath",
+					"img",
+					"svg"
+				]
+			},
+			{
+				"scrapper": "cicore.v1.pwscrapper.att.DevicesScrapper",
+				"prefix": "devices",
+				"baseUrl": "https://www.att.com/buy/phones/",
+				"dismissElements": [
+					"#CloseBanner",
+					"[aria-label='Dismiss alert header']"
+				],
+				"selectors": [
+					"div[aria-label='product_card']"
+				],
+				"removeElements": [
+					"attwc-globalnav-header",
+					"attwc-globalnav-footer",
+					"#gpc-banner-container",
+					"script",
+					"iframe",
+					".filterContainer",
+					".hideDeviceFilterContainer",
+					".plp-faq-section",
+					"[data-comp='marketing-content-block-duc']",
+					"[aria-label='linkFarms']",
+					"clipPath",
+					"img",
+					"svg"
+				]
+			},
+			{
+				"scrapper": "cicore.v1.pwscrapper.att.DealsScrapper",
+				"prefix": "deals",
+				"baseUrl": "https://www.att.com/deals/cell-phone-deals/",
+				"dismissElements": [
+					"#CloseBanner",
+					"[aria-label='Dismiss alert header']"
+				],
+				"selectors": [
+					"div[data-testid='product-card']"
+				],
+				"removeElements": [
+					"attwc-globalnav-header",
+					"attwc-globalnav-footer",
+					"#gpc-banner-container",
+					"script",
+					"iframe",
+					".filterContainer",
+					".hideDeviceFilterContainer",
+					".plp-faq-section",
+					"[data-comp='marketing-content-block-duc']",
+					"[aria-label='linkFarms']",
+					"clipPath",
+					"img",
+					"svg"
+				]
+			}
+		]
+	}
+}

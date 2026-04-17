@@ -1,0 +1,8 @@
+__pycache__
+*.pyc
+*.pyo
+**/node_modules
+.venv
+.vscode
+frontend/v1/node_modules
+node_modules

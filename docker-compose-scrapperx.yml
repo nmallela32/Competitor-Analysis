@@ -1,0 +1,77 @@
+services:
+
+  backendscrapper:
+    build:
+      context: ./backend/v1
+      dockerfile: Dockerfile-xvfb
+    command: [ "-m", "cicore.v1.loader", "--categories", "plans,devicesandpromotions", "--loglevel", "INFO" ]
+    # use the command below to run imagebased approach
+    # command: [ "-m", "cicore.v1.loader", "--categories", "plans,devicesandpromotions", "--loglevel", "INFO", "--imagebased" ]
+    # the two commands below are used to apply filters for the devices instead of all on devices
+    # the second one is imagebased approach
+    # command: [ "-m", "cicore.v1.loader", "--categories", "plans,devicesandpromotions", "--loglevel", "INFO", "--devicefilters", "iphone,17,pro,max|galaxy,s25,ultra|pixel,10,pro|motorola,razr,2025" ]
+    # command: [ "-m", "cicore.v1.loader", "--categories", "plans,devicesandpromotions", "--loglevel", "INFO", "--imagebased", "--devicefilters", "iphone,17,pro,max|galaxy,s25,ultra|pixel,10,pro|motorola,razr,2025" ]
+    # command: [ "python", "-m", "cicore.v1.pwscrapper.main", "--carriers", "tmobile,att", "--categories", "devices,deals", "--loglevel", "INFO" ]
+    environment:
+      - PYTHONPATH=/app
+      # CI_RERUN_EXTRACT - this setting controls if extract has to be rerun.  
+      # if set to true, except for "in proces" status, the extract will be
+      # rerun
+      - CI_RERUN_EXTRACT=true
+      # CI_USE_PROXY - this setting controls use of a proxy to collect data
+      # if set to to true, env variables BRD_PROXY_BASEURL, BRD_PROXY_USERNAME and
+      # BRD_PROXY_PASSWORD should be set.  these are used to create a dict
+      # for crawl4ai's proxy_config
+      - CI_USE_PROXY=false
+      - BRD_PROXY_BASEURL=brd.superproxy.io:33335
+      - BRD_PROXY_PASSWORD=lo9f035bdukw
+      - BRD_PROXY_USERNAME=brd-customer-hl_0d69e83b-zone-residential_proxy1-country-us-city-
+      # CI_LIMIT_LOCATION - this setting, if available, controls the # of locations
+      # to process.  should be integer N.  if N <= 0, no limit. otherwise, 
+      # that positive number N limits the # of cities of locations to the first
+      # N after alphabetic ascending sort 
+      - CI_LIMIT_LOCATION=2
+      # CI_LIMIT_DEVICE_URL - this setting, if available, controls the # of 
+      # device URLs that will be processed.  For example if there are 40 device
+      # URLs in a phone listings page, this will take the first 3 - order 
+      # indeterminstic - and then only scrape those URLs+variants/deals
+      # set to -1 for no limit.  If not set, will default to -1, no limit
+      # - CI_LIMIT_DEVICE_URLS=5
+      # CI_LIMIT_DEVICE_VARIANTS a non 0 positive integer will limit the #
+      # of variants to be processed upto that number.  So if a phone has 10 
+      # variants of color/storage combo and setting this to 3 will only 
+      # collect upto 3 device variants, the order of which is random
+      - CI_LIMIT_DEVICE_VARIANTS=3
+      # CI_RATE_LIMIT_CRAWL - this setting when available and is a positive
+      # integer between 10 and 30, will ensure that crawling between two successive
+      # URLs is rate limited.  The scrapping will sleep for that many seconds
+      # before resuming the next URL to scrape. Set to -1 or unset the variable
+      # to prevent such wait.  the value be set to 20 for any value above 30 or
+      # set to 5 for any value below 10
+      # - CI_RATE_LIMIT_CRAWL_SECS=15
+      - CI_CRAWL_VERBOSE=false
+      # - CI_RUNPOD_ENDPOINT=https://api.runpod.ai/v2/wo2d169jy984nh/openai/v1
+      # - CI_RUNPOD_API_KEY=rpa_7XZICSAGQWOY0ABFI5ZDLOR9AIV4EX3STT9GMVOS1o6c5i
+      # - CI_RUNPOD_LLM_MODEL=Qwen/Qwen3-14B
+      - CI_PW_SCRAPE_MSG_COUNT=10
+      # CI_NO_DATABASE when set to True bypasses check for neo4j's availability and
+      # also bypasses saving the data/creating the embeddings in the database 
+      # this is a utility/convenience flag that can be used to test the scrapper in 
+      # windows (or even docker) without a database and saving the data
+      - CI_OUTPUT_FOLDER=/scrappeddata
+      - CI_LOG_DIR=/scrappeddata/logs
+    env_file:
+      - ./.env
+    image: ci/backendscrapper:latest
+    networks:
+      - cinw
+    volumes:
+      - backendscrapperdata:/scrappeddata
+
+networks:
+  cinw:
+
+
+volumes:
+  backendscrapperdata:
+    driver: local

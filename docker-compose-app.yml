@@ -1,0 +1,31 @@
+services:
+  frontend:
+    build:
+      context: ./frontend/v1
+      dockerfile: Dockerfile
+    depends_on:
+      - backendsvcs
+    env_file:
+      - ./.env
+    image: ci/frontend:latest
+    ports:
+      - 3000:80
+    networks:
+      - cinw
+    restart: unless-stopped
+
+  backendsvcs:
+    build:
+      context: ./backend/v1
+      dockerfile: Dockerfile
+    command: [ "python", "-m", "ciapi.v1.router", "--port", "8880", "--loglevel", "INFO" ]
+    env_file:
+      - ./.env
+    image: ci/backendsvcs:latest
+    networks:
+      - cinw
+    ports:
+      - 8880:8880
+
+networks:
+  cinw:
