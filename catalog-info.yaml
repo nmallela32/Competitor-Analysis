@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: competitor-analysis
+  description: A tool for analyzing competitors in the market, providing insights and data comparisons.
+  annotations:
+    github.com/project-slug: nmallela32/Competitor-Analysis
+    jira/project-key: SCRUM
+    jira/label: backstage-component:competitor-analysis
+spec:
+  type: application
+  owner: ICS
+  lifecycle: experimental
