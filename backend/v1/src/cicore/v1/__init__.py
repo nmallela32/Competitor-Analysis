@@ -17,6 +17,8 @@ from langchain_openai import OpenAIEmbeddings
 from openai import OpenAI
 from pydantic import BaseModel, Field, conlist
 
+from .url_utils import canonicalize_competitor_url, dedupe_url_entries
+
 
 BRD_PROXY_BASEURL = "BRD_PROXY_BASEURL"
 BRD_PROXY_USERNAME = "BRD_PROXY_USERNAME"
@@ -716,6 +718,8 @@ def filterDeviceURLs(urls:List[str|dict], filter_for:List[List[str]]=_DEVICE_FIL
     If the URL is a string filters it; if the URL is a dict, filters by the 
     'url' key in the dict
     """
+    urls = dedupe_url_entries(urls)
+
     def _filter():
         if not filter_for:
             return urls
@@ -745,6 +749,7 @@ def filterDeviceURLs(urls:List[str|dict], filter_for:List[List[str]]=_DEVICE_FIL
     logger.info(f"The filter applied: {filter_for}")
     logger.info("*" * 80)
     return filtered
+
 
 def set_image_based(value:bool):
     os.environ["CI_IMAGE_BASED"] = f"{value}"

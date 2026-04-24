@@ -13,7 +13,7 @@ from crawl4ai.async_configs import BrowserConfig, CrawlerRunConfig, \
     GeolocationConfig
 from crawl4ai.extraction_strategy import LLMExtractionStrategy
 
-from cicore.v1 import saveAsJsonToFile, saveHTML, filterDeviceURLs,\
+from cicore.v1 import saveAsJsonToFile, saveHTML, filterDeviceURLs, dedupe_url_entries,\
     extractFromPDF
 from cicore.v1.tmobile import T_MOBILE_BASE_URL
 
@@ -202,12 +202,7 @@ async def _get_phones_list(city, location, crawler, devicesUrl=TMOBILE_URLS[CATE
             o['url'] = f"{T_MOBILE_BASE_URL}{o['url']}"
     else:
         logger.error(f"Extraction of links from {url} failed, {result.error_message}")
-    result = {}
-    for o in phone_links:
-        if result.get(o['url'], None):
-            continue
-        result[o['url']] = o
-    return [v for _, v in result.items()]
+    return dedupe_url_entries(phone_links)
 
 SYSTEM_INSTRUCTION = f"""
 You are an expert in T-Mobile's device offerings.  As such you can look at a image of their web page 
@@ -461,4 +456,3 @@ async def _scrape(vzw_url, city, location) -> Tuple[List[Any], List[Any], List[A
 
 def scrape(vzw_url, city, location) -> Tuple[List[Any], List[Any], List[Any]]:
     return asyncio.run(_scrape(vzw_url, city, location))
-

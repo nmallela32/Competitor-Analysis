@@ -9,7 +9,7 @@ from crawl4ai import AsyncWebCrawler, LLMConfig
 from crawl4ai.async_configs import BrowserConfig, CrawlerRunConfig
 from crawl4ai.extraction_strategy import LLMExtractionStrategy
 
-from cicore.v1 import saveAsJsonToFile, saveHTML, filterDeviceURLs
+from cicore.v1 import saveAsJsonToFile, saveHTML, filterDeviceURLs, dedupe_url_entries
 
 from . import URLS as VZ_URLS
 from .. import (
@@ -316,7 +316,7 @@ async () => {
         else:
             logger.error(f"Phase 1: Error scraping initial phone list in page {pageNum}: {result.error_message}")
             _errors.append(result.error_message)
-    return links, _errors
+    return dedupe_url_entries(links), _errors
 
 
 async def run_with_concurrency_limit(task_coroutine, semaphore):

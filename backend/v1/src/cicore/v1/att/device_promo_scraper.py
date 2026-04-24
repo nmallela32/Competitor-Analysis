@@ -11,7 +11,7 @@ from crawl4ai.async_configs import BrowserConfig, CrawlerRunConfig
 from crawl4ai.extraction_strategy import LLMExtractionStrategy
 from httpx import Client
 
-from cicore.v1 import saveAsJsonToFile, saveHTML, filterDeviceURLs
+from cicore.v1 import saveAsJsonToFile, saveHTML, filterDeviceURLs, dedupe_url_entries
 
 from . import URLS as ATT_URLS
 from .. import (
@@ -193,7 +193,7 @@ async def _get_phones_list(city, crawler, devicesUrl=ATT_URLS[CATEGORY_DEVICES])
             logger.error(f"Error reading initial phone list {repr(e)}")
     else:
         logger.error(f"Error scraping initial phone list page: {phone_list_result.error_message}")
-    return phone_links
+    return dedupe_url_entries(phone_links)
 
 
 async def _get_phone_variant_urls(crawler, llm_config, city, zip_code, city_name, state, extracted_at, phone_links):

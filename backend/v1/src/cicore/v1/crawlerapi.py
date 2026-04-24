@@ -11,7 +11,7 @@ from typing import List, Iterable, Dict, Any
 from PIL import Image
 
 from cicore.v1 import getProxy, getOutPath, extract_content, logTokenUsage, \
-    is_bypass_db_ops, extractFromImage
+    is_bypass_db_ops, extractFromImage, dedupe_url_entries
 from cicore.v1.commons import Category, CarrierConfig, getDBAPI, Location, \
     DataConfig, DATA_CONFIGS, createDatastoreConfig
 
@@ -48,6 +48,8 @@ class AbstractCrawler(ABC):
         return getProxy(location.city)[1]
 
     def filterDevices(self, toFilter:List[str | Any], filtercriteria:set=set()):
+        toFilter = dedupe_url_entries(toFilter)
+
         if not filtercriteria:
             return toFilter
         
@@ -182,4 +184,3 @@ class AbstractCrawler(ABC):
             finally:
                 ended = perf_counter()
                 logger.info(f"{self.carrier} {category} finished. duration: {(ended-started):.3f} seconds")
-
