@@ -8,6 +8,7 @@ from threading import Lock
 from time import monotonic, sleep
 from typing import Any, Dict, List, Tuple
 from typing import Optional
+from urllib.parse import urlsplit, urlunsplit
 
 from crawl4ai import AsyncWebCrawler
 from crawl4ai.async_configs import BrowserConfig
@@ -708,37 +709,62 @@ def setDeviceFilters(filterStr):
             _DEVICE_FILTERS.append(filters)
     return _DEVICE_FILTERS
 
+def _normalize_device_url(url: str) -> str:
+    """
+    Return a stable URL key for duplicate detection without mutating caller data.
+    """
+    if not isinstance(url, str):
+        return ""
+
+    cleaned = url.strip()
+    if not cleaned:
+        return ""
+
+    parts = urlsplit(cleaned)
+    normalized_path = parts.path.rstrip("/") or parts.path or "/"
+    return urlunsplit((
+        parts.scheme.lower(),
+        parts.netloc.lower(),
+        normalized_path,
+        parts.query,
+        ""
+    ))
+
 def filterDeviceURLs(urls:List[str|dict], filter_for:List[List[str]]=_DEVICE_FILTERS) -> List[str|dict]:
     """
-    Given a URL list, filters the list for presence of the list of strings in the 
-    filters by lis.  case insensitve.
-    
-    If the URL is a string filters it; if the URL is a dict, filters by the 
+    Given a URL list, filters the list for presence of the list of strings in the
+    filters, removes duplicate URLs, and preserves original order.
+
+    If the URL is a string filters it; if the URL is a dict, filters by the
     'url' key in the dict
     """
-    def _filter():
-        if not filter_for:
-            return urls
-        
+    def _filter_and_dedupe():
         filtered_list = []
-    
+        seen_urls = set()
+
         for o in urls:
-            # Convert the item to lowercase once for case-insensitive matching
-            item_lower = (o["url"] if isinstance(o, dict) else o).lower()
-            
-            # Check if the item matches any of the required combinations
+            raw_url = o.get("url", "") if isinstance(o, dict) else o
+            normalized_url = _normalize_device_url(raw_url)
+            if not normalized_url or normalized_url in seen_urls:
+                continue
+
+            item_lower = normalized_url.lower()
+            if not filter_for:
+                filtered_list.append(o)
+                seen_urls.add(normalized_url)
+                continue
+
             for combination in filter_for:
-                # Check if ALL keywords in the combination are present in the item
                 if all(keyword.lower() in item_lower for keyword in combination):
                     filtered_list.append(o)
-                    # Once a match is found, move to the next item in the original list
+                    seen_urls.add(normalized_url)
                     break
-                    
+
         return filtered_list
 
     logger.info("*" * 80)
     logger.info(f"Total of {len(urls)} received")
-    filtered = _filter()
+    filtered = _filter_and_dedupe()
     for u in filtered:
         logger.info(u['url'] if isinstance(u, dict) else u)
     logger.info(f"Total of {len(filtered)} after filtering")
