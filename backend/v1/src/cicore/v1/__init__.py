@@ -8,6 +8,7 @@ from threading import Lock
 from time import monotonic, sleep
 from typing import Any, Dict, List, Tuple
 from typing import Optional
+from urllib.parse import urlparse, urlunparse
 
 from crawl4ai import AsyncWebCrawler
 from crawl4ai.async_configs import BrowserConfig
@@ -708,6 +709,17 @@ def setDeviceFilters(filterStr):
             _DEVICE_FILTERS.append(filters)
     return _DEVICE_FILTERS
 
+def _canonicalize_url_for_dedupe(url: str) -> str:
+    url = (url or "").strip()
+    if not url:
+        return ""
+
+    parsed = urlparse(url)
+    scheme = (parsed.scheme or "https").lower()
+    netloc = parsed.netloc.lower()
+    path = parsed.path.rstrip("/")
+    return urlunparse((scheme, netloc, path, "", "", ""))
+
 def filterDeviceURLs(urls:List[str|dict], filter_for:List[List[str]]=_DEVICE_FILTERS) -> List[str|dict]:
     """
     Given a URL list, filters the list for presence of the list of strings in the 
@@ -718,30 +730,44 @@ def filterDeviceURLs(urls:List[str|dict], filter_for:List[List[str]]=_DEVICE_FIL
     """
     def _filter():
         if not filter_for:
-            return urls
+            filtered_list = list(urls)
+        else:
+            filtered_list = []
         
-        filtered_list = []
-    
-        for o in urls:
-            # Convert the item to lowercase once for case-insensitive matching
-            item_lower = (o["url"] if isinstance(o, dict) else o).lower()
-            
-            # Check if the item matches any of the required combinations
-            for combination in filter_for:
-                # Check if ALL keywords in the combination are present in the item
-                if all(keyword.lower() in item_lower for keyword in combination):
-                    filtered_list.append(o)
-                    # Once a match is found, move to the next item in the original list
-                    break
-                    
-        return filtered_list
+            for o in urls:
+                # Convert the item to lowercase once for case-insensitive matching
+                item_lower = (o["url"] if isinstance(o, dict) else o).lower()
+                
+                # Check if the item matches any of the required combinations
+                for combination in filter_for:
+                    # Check if ALL keywords in the combination are present in the item
+                    if all(keyword.lower() in item_lower for keyword in combination):
+                        filtered_list.append(o)
+                        # Once a match is found, move to the next item in the original list
+                        break
+
+        deduped_list = []
+        seen_urls = set()
+        duplicate_count = 0
+        for o in filtered_list:
+            raw_url = o["url"] if isinstance(o, dict) else o
+            dedupe_key = _canonicalize_url_for_dedupe(raw_url)
+            if dedupe_key and dedupe_key in seen_urls:
+                duplicate_count += 1
+                continue
+            if dedupe_key:
+                seen_urls.add(dedupe_key)
+            deduped_list.append(o)
+        
+        return deduped_list, duplicate_count
 
     logger.info("*" * 80)
     logger.info(f"Total of {len(urls)} received")
-    filtered = _filter()
+    filtered, duplicate_count = _filter()
     for u in filtered:
         logger.info(u['url'] if isinstance(u, dict) else u)
     logger.info(f"Total of {len(filtered)} after filtering")
+    logger.info(f"Total of {duplicate_count} duplicate URLs removed")
     logger.info(f"The filter applied: {filter_for}")
     logger.info("*" * 80)
     return filtered

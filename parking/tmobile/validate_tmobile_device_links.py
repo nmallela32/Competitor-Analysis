@@ -199,6 +199,21 @@ def load_candidates(path: str):
         with open(path, "r", encoding="utf-8") as f:
             return [l.strip() for l in f if l.strip()]
 
+def dedupe_candidates(urls):
+    ordered = []
+    seen = set()
+    duplicate_count = 0
+    for url in urls:
+        canonical = canonicalize_url(url)
+        if not canonical:
+            continue
+        if canonical in seen:
+            duplicate_count += 1
+            continue
+        seen.add(canonical)
+        ordered.append(canonical)
+    return ordered, duplicate_count
+
 def find_default_input() -> str:
     """
     Auto-discover a links file when --in is not provided.
@@ -239,13 +254,7 @@ def run(input_file, out_dir, user_agent, sleep_between, max_check=None):
     os.makedirs(out_dir, exist_ok=True)
 
     raw = load_candidates(input_file)
-    # canonicalize + dedupe
-    seen = {}
-    for u in raw:
-        c = canonicalize_url(u)
-        if c:
-            seen[c] = seen.get(c, 0) + 1
-    candidates = sorted(seen.keys())
+    candidates, duplicate_count = dedupe_candidates(raw)
 
     validated = []
     start = time.time()
@@ -332,7 +341,9 @@ def run(input_file, out_dir, user_agent, sleep_between, max_check=None):
         "generated_at": datetime.utcnow().isoformat() + "Z",
         "timestamp": ts_suffix,
         "input_file": os.path.basename(input_file),
+        "input_rows": len(raw),
         "pages_checked": len(candidates),
+        "duplicate_urls_removed": duplicate_count,
         "valid_all": len(valid_all_urls),
         "valid_new": len(valid_new_urls),
         "valid_cpo": len(valid_cpo_urls),
@@ -346,6 +357,8 @@ def run(input_file, out_dir, user_agent, sleep_between, max_check=None):
         json.dump(manifest, f, indent=2)
 
     print("\n--- SUMMARY ---")
+    print(f"Input rows: {len(raw)}")
+    print(f"Duplicate URLs removed: {duplicate_count}")
     print(f"Checked: {len(candidates)}")
     print(f"Valid (all): {len(valid_all_urls)}")
     print(f"  ↳ New:     {len(valid_new_urls)}")
