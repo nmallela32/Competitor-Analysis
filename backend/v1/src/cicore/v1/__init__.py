@@ -17,6 +17,8 @@ from langchain_openai import OpenAIEmbeddings
 from openai import OpenAI
 from pydantic import BaseModel, Field, conlist
 
+from cicore.v1.url_utils import dedupe_device_urls, normalize_device_url
+
 
 BRD_PROXY_BASEURL = "BRD_PROXY_BASEURL"
 BRD_PROXY_USERNAME = "BRD_PROXY_USERNAME"
@@ -708,6 +710,13 @@ def setDeviceFilters(filterStr):
             _DEVICE_FILTERS.append(filters)
     return _DEVICE_FILTERS
 
+def dedupeDeviceURLs(urls:List[str|dict]) -> List[str|dict]:
+    return dedupe_device_urls(urls)
+
+
+def normalizeDeviceURL(url: str) -> str:
+    return normalize_device_url(url)
+
 def filterDeviceURLs(urls:List[str|dict], filter_for:List[List[str]]=_DEVICE_FILTERS) -> List[str|dict]:
     """
     Given a URL list, filters the list for presence of the list of strings in the 
@@ -717,12 +726,13 @@ def filterDeviceURLs(urls:List[str|dict], filter_for:List[List[str]]=_DEVICE_FIL
     'url' key in the dict
     """
     def _filter():
+        unique_urls = dedupeDeviceURLs(urls)
         if not filter_for:
-            return urls
+            return unique_urls
         
         filtered_list = []
     
-        for o in urls:
+        for o in unique_urls:
             # Convert the item to lowercase once for case-insensitive matching
             item_lower = (o["url"] if isinstance(o, dict) else o).lower()
             
