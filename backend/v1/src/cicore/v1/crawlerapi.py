@@ -14,6 +14,7 @@ from cicore.v1 import getProxy, getOutPath, extract_content, logTokenUsage, \
     is_bypass_db_ops, extractFromImage
 from cicore.v1.commons import Category, CarrierConfig, getDBAPI, Location, \
     DataConfig, DATA_CONFIGS, createDatastoreConfig
+from cicore.v1.url_utils import dedupe_device_urls
 
 logger = getLogger(__name__)
 
@@ -48,12 +49,13 @@ class AbstractCrawler(ABC):
         return getProxy(location.city)[1]
 
     def filterDevices(self, toFilter:List[str | Any], filtercriteria:set=set()):
+        unique_urls = dedupe_device_urls(toFilter)
         if not filtercriteria:
-            return toFilter
+            return unique_urls
         
         filtered_list = []
     
-        for o in toFilter:
+        for o in unique_urls:
             # Convert the item to lowercase once for case-insensitive matching
             item_lower = (o["url"] if isinstance(o, dict) else o).lower()
             
@@ -182,4 +184,3 @@ class AbstractCrawler(ABC):
             finally:
                 ended = perf_counter()
                 logger.info(f"{self.carrier} {category} finished. duration: {(ended-started):.3f} seconds")
-
